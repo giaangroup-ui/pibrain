@@ -1,0 +1,20 @@
+{
+  "name": "pibrain",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PT – Bộ não thứ 2: hệ thống điều hành cá nhân (PWA)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/check-prod-bundle.mjs dist",
+    "preview": "vite preview",
+    "test": "node --test tests/calc.test.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "engines": { "node": ">=20" }
+}

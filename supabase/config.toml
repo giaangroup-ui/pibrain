@@ -1,0 +1,5 @@
+# Chỉ dùng cho `supabase functions deploy` — dự án dùng chung với PiChat (ref fkccxzworbmxonqtqnnl).
+project_id = "pibrain"
+
+[functions.brain-ai]
+verify_jwt = true

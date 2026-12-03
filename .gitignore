@@ -1,0 +1,7 @@
+node_modules/
+web/dist/
+.env*
+*.local
+supabase/.temp/
+supabase/functions/brain-ai/charter.ts
+brand/HIEN-CHUONG-2027.md
