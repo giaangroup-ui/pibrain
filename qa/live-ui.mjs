@@ -20,6 +20,7 @@ try {
   await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   p.on('console', (m) => m.type() === 'error' && !/favicon|Failed to load resource.*404/.test(m.text()) && errs.push(m.text()));
   p.on('pageerror', (e) => errs.push(e.message));
+  const shot = async (name, y = 0) => { await p.evaluate((y) => { document.querySelectorAll('.toast').forEach((t) => t.remove()); window.scrollTo(0, y); }, y); await sleep(350); await p.screenshot({ path: SHOTS + name }); };
   await p.goto(SITE, { waitUntil: 'networkidle0' });
   ok('màn hình đăng nhập hiện (chưa đăng nhập)', await p.$eval('h1', (x) => x.textContent) === 'PT');
   await shot('live-login.png');
@@ -47,7 +48,6 @@ try {
     await p.waitForNetworkIdle({ idleTime: 500, timeout: 15000 }).catch(() => {}); await sleep(300);
   }
   const clickText = (sel, text) => p.evaluate((sel, text) => { const el = [...document.querySelectorAll(sel)].find((x) => x.textContent.includes(text)); if (!el) throw new Error('không thấy nút ' + text); el.click(); }, sel, text);
-  const shot = async (name, y = 0) => { await p.evaluate((y) => { document.querySelectorAll('.toast').forEach((t) => t.remove()); window.scrollTo(0, y); }, y); await sleep(350); await p.screenshot({ path: SHOTS + name }); };
   const body = () => p.evaluate(() => document.querySelector('#content').innerText);
   const waitText = (t, ms = 15000) => p.waitForFunction((t) => document.querySelector('#content').innerText.includes(t), { timeout: ms, polling: 200 }, t).then(() => true, () => false);
 
