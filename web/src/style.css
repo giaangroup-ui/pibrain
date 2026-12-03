@@ -269,3 +269,27 @@ h2.sec, .sec h2 { font-size: 17px; color: var(--navy); margin-top: 6px; }
 .spinner { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #e6dfd2; border-top-color: var(--blue); animation: spin .8s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
 .brand-t { display: flex; flex-direction: column; line-height: 1.05; } .brand-t b { font-size: 18px; letter-spacing: .5px; } .brand-t small { font-size: 11px; color: var(--muted); font-weight: 600; }
 .tagline { font-size: 15px; font-weight: 700; color: var(--gold); letter-spacing: .4px; margin: -4px 0 8px; }
+
+/* Cài đặt app */
+.btn.install { background: #fff; border: 2px solid var(--blue); color: var(--navy); font-weight: 700; }
+.btn.install:hover { background: var(--blue-l); }
+.btn.install.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.btn.install.primary:hover { background: var(--blue-d); }
+.top .btn.install { height: 34px; padding: 0 11px; font-size: 13px; flex: none; }
+.install-login { width: 100%; max-width: 400px; margin: 16px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.install-banner { display: flex; align-items: center; gap: 12px; background: #fff; border: 1.5px solid var(--blue); border-radius: 16px; padding: 12px 14px; }
+.install-banner p { margin: 2px 0 0; }
+.install-banner b { color: var(--navy); font-size: 14.5px; }
+.ig-dlg { width: min(440px, calc(100vw - 20px)); }
+.ig-body { padding: 0 18px 18px; }
+.ig-lead { margin: 0 0 14px; color: var(--muted); line-height: 1.5; }
+.ig-steps { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ig-step { display: grid; grid-template-columns: 28px 36px 1fr; gap: 10px; align-items: start; background: var(--bg2); border-radius: 14px; padding: 12px; }
+.ig-n { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.ig-ic { width: 36px; height: 36px; border-radius: 10px; background: #fff; color: var(--blue); display: grid; place-items: center; }
+.ig-ic svg { width: 22px; height: 22px; }
+.ig-step b { display: block; font-size: 14.5px; color: var(--navy); }
+.ig-step p { margin: 3px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+@media (max-width: 380px) {
+  .top .btn.install { padding: 0 8px; font-size: 12px; }
+}

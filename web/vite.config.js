@@ -18,6 +18,6 @@ export default defineConfig(({ mode }) => {
     define: { __APP_VERSION__: JSON.stringify(v) },
     build: { outDir: 'dist', emptyOutDir: true, target: 'es2022', sourcemap: false },
     server: { port: 5190, host: true },
-    preview: { port: 4190, host: true },
+    preview: { port: 4173, host: true },
   };
 });

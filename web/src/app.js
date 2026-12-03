@@ -1,5 +1,6 @@
 import { h, toast } from './util.js';
 import { icon } from './ui.js';
+import { installButton } from './pwa.js';
 import { createStore } from './store.js';
 import { startNotifier } from './notify.js';
 import { dashboardView } from './views/dashboard.js';
@@ -41,10 +42,9 @@ export function startApp(api, root) {
   const top = h('header', { class: 'top' },
     h('a', { class: 'brand', href: '#/tong-quan' }, h('img', { src: 'icons/icon-192.png', alt: '', width: 32, height: 32 }), h('span', { class: 'brand-t' }, h('b', {}, 'PT'), h('small', {}, 'Bộ não thứ 2'))),
     h('span', { class: 'grow' }),
-    h('button', { class: 'icon-btn', id: 'install-btn', hidden: true, 'aria-label': 'Cài app', title: 'Cài app', onclick: () => window.__pichatInstall?.() }, icon('download')),
+    installButton({ variant: 'header' }),
     h('a', { class: 'icon-btn', href: '#/cai-dat', 'aria-label': 'Cài đặt', title: 'Cài đặt' }, icon('gear')));
   root.replaceChildren(h('div', { class: 'shell' }, top, side, h('div', { class: 'main-col' }, sub, main), bottom));
-  if (window.__pichatInstall) document.getElementById('install-btn')?.removeAttribute('hidden');
 
   const go = (route, params = {}) => {
     const [r, qs] = route.split('?');

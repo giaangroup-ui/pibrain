@@ -3,6 +3,7 @@ import { card, progress, stat, icon, empty } from '../ui.js';
 import { balance, cashflow, gaQuarters, entityTotals, tasksInfo, okr, insights, textReport, habitsInfo } from '../calc.js';
 import { fmtShort, fmtPct, fmtDate, longDate, isNum, daysBetween, ymd } from '../fmt.js';
 import { ENTITIES, MOTTO, YEAR } from '../charter.js';
+import { installButton, canOfferInstall } from '../pwa.js';
 
 export function dashboardView({ db, go }) {
   const now = new Date();
@@ -65,5 +66,5 @@ export function dashboardView({ db, go }) {
     h('h4', {}, icon('bulb'), ' Đề xuất cải thiện'),
     ins.tips.length ? h('ul', { class: 'tips' }, ins.tips.map((r) => h('li', {}, r))) : h('p', { class: 'muted sm' }, '—'));
 
-  return h('div', { class: 'view dash' }, head, intro, h('div', { class: 'grid2' }, A, B), C, h('div', { class: 'grid2' }, D, E), h('p', { class: 'motto' }, MOTTO));
+  return h('div', { class: 'view dash' }, head, canOfferInstall() ? installButton({ variant: 'banner' }) : null, intro, h('div', { class: 'grid2' }, A, B), C, h('div', { class: 'grid2' }, D, E), h('p', { class: 'motto' }, MOTTO));
 }

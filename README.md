@@ -21,6 +21,7 @@ Hệ thống điều hành cá nhân theo **Hiến chương PI CÁ NHÂN 2027** 
 - `web/`: Vite PWA (JS thuần), Supabase Auth (Gmail hoặc SĐT + mật khẩu, **cùng tài khoản PiChat**, phiên riêng `pibrain-auth`), service worker + `version.json` để tự cập nhật.
 - Supabase project dùng chung với PiChat (`fkccxzworbmxonqtqnnl`): bảng `public.brain_items(owner, kind, data jsonb)`. RLS bật + FORCE; mọi policy `auth.uid() = owner`; anon không có quyền; không có TRUNCATE; trigger giữ nguyên owner. Migration: `supabase/migrations/101_brain.sql`.
 - `supabase/functions/brain-ai`: kiểm tra phiên người dùng thật qua Auth, đọc bí mật `GEMINI_API_KEY` (và `GEMINI_MODEL`, mặc định `gemini-3.8-flash`). Khoá không bao giờ xuống trình duyệt. Chưa có khoá → trả `no_key`, app hiện “Chưa kết nối bộ não AI”.
+- Nút **Cài đặt app** hiện trên màn đăng nhập, thanh đầu trang và bảng Tổng quan cho tới khi app đã được cài (hoặc đang chạy ở chế độ standalone). Chrome/Edge/Android: hộp thoại cài gốc. iPhone/iPad Safari: hướng dẫn Chia sẻ → Thêm vào MH chính. Zalo/Facebook: hướng dẫn mở Safari/Chrome. Safari macOS: Tệp → Add to Dock. Firefox: hướng dẫn dùng Chrome/Edge.
 - GitHub Actions: `npm test` → build (kiểm tra bundle không chứa khoá bí mật) → GitHub Pages. Secrets: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (chỉ khoá anon).
 
 ## Bật Trợ lý AI (khi có khoá Gemini)

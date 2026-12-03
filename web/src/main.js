@@ -3,7 +3,7 @@ import { loadBackend } from './backend/index.js';
 import { startApp } from './app.js';
 import { h, toast, viError, parseLoginId } from './util.js';
 import { passwordField } from './pwfield.js';
-import { initPwa } from './pwa.js';
+import { initPwa, installButton } from './pwa.js';
 
 const root = document.getElementById('app');
 let app = null;
@@ -72,6 +72,7 @@ function loginView(api, initial = 'login') {
       h('h1', {}, 'PT'), h('div', { class: 'tagline' }, 'Bộ não thứ 2'),
       h('p', {}, 'Bộ não thứ hai của anh: mục tiêu 2027, kinh doanh, tài chính, đầu tư, lịch và nhật ký — một nơi, riêng tư.')),
     card,
+    installButton({ variant: 'login' }),
     h('p', { class: 'login-foot muted sm' }, 'Dùng chung tài khoản PiChat. Dữ liệu chỉ chủ tài khoản xem được.'));
 }
 

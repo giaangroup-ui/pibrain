@@ -2,6 +2,7 @@ import { h, toast } from '../util.js';
 import { card, icon, confirmDialog, safe } from '../ui.js';
 import { notifyState, requestNotify } from '../notify.js';
 import { fmtDate, ymd } from '../fmt.js';
+import { installButton, canOfferInstall } from '../pwa.js';
 
 export function settingsView({ db, store, api, rerender }) {
   const st = db.settings;
@@ -34,5 +35,6 @@ export function settingsView({ db, store, api, rerender }) {
       h('p', { class: 'muted sm' }, `${counts} mục dữ liệu · lần xuất gần nhất: ${st.last_export ? fmtDate(st.last_export) : 'chưa'}`),
       h('div', { class: 'row gap' }, h('button', { class: 'btn sm primary', onclick: exportNow }, icon('download'), 'Xuất JSON'), h('button', { class: 'btn sm', onclick: () => file.click() }, icon('upload'), 'Nhập JSON'), file),
       h('p', { class: 'hint' }, 'Tệp JSON chứa toàn bộ dữ liệu của anh — cất ở nơi an toàn, không gửi cho người khác.')),
+    canOfferInstall() ? card('Cài đặt app', h('p', { class: 'muted sm' }, 'Cài lên điện thoại hoặc máy tính — mở như ứng dụng, không cần vào trình duyệt mỗi lần.'), installButton({ variant: 'banner' })) : null,
     card('Về app', h('p', { class: 'muted sm' }, `PT – Bộ não thứ 2 · phiên bản ${__APP_VERSION__.split('-')[0]} · tự cập nhật khi có bản mới.`)));
 }
